@@ -79,7 +79,7 @@ export default function AddClientPage() {
     console.log(name, email, phone)
 
     try {
-      const response = await fetch('http://localhost:8080/api/clientes/register', {
+      const response = await fetch('http://localhost:8081/api/clientes/register', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

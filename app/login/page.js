@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader } from "@/components/ui/card"
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useSession } from "next-auth/react"
 import { useAuth } from "@/hooks/useAuth"
@@ -23,80 +23,31 @@ export default function LoginPage() {
 
   const callbackUrl = searchParams.get('callbackUrl') || '/'
 
-  // Redirecionar se já estiver autenticado
-  useEffect(() => {
-    if (session) {
-      router.push(callbackUrl)
-    }
-  }, [session, router, callbackUrl])
+  // Redirecionamento acontece somente após login bem-sucedido
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
 
     try {
-      const response = await fetch('http://localhost:8080/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email,
-          senha: password
-        })
-      })
-
-      const responseData = await response.json()      
-      if (response.ok && responseData.token) {
-        // Verificar se os dados básicos estão presentes (mais flexível)
-        const userId = responseData.userId
-        const nome = responseData.nome
-        const email = responseData.email
-        const cargo = responseData.cargo
-        
-        if (!userId || !nome || !email) {
-          console.error('Dados faltando:', { userId, nome, email, cargo })
-          throw new Error("Dados essenciais do usuário não encontrados na resposta da API")
-        }
-
-        localStorage.setItem('auth_token', responseData.token)
-        
-        let fotoUrl = null
-        try {
-          const fotoResponse = await fetch(`http://localhost:8080/api/usuarios/${userId}/foto`, {
-            headers: {
-              'Authorization': `Bearer ${responseData.token}`
-            }
-          })
-          if (fotoResponse.ok) {
-            const fotoData = await fotoResponse.json()
-            fotoUrl = fotoData.url || fotoData.fotoUrl
-          }
-        } catch (fotoError) {
-          console.log('Erro ao buscar foto do usuário:', fotoError)
-          // Continua sem a foto
-        }
-        
-        // Criar objeto com todos os dados do usuário
-        const userData = {
-          userId: userId,
-          email: email,
-          nome: nome,
-          cargo: cargo,
-          fotoUrl: fotoUrl
-        }
-        
-        localStorage.setItem('user_data', JSON.stringify(userData))
-        
-        // Atualizar o estado de autenticação (se você estiver usando um contexto de autenticação)
-        if (login) {
-          login(userData)
-        }
-        
+      const result = await login({ email, password })
+      if (result?.success) {
         toast.success("Login realizado com sucesso!")
-        router.push(callbackUrl)
+        // Garantir que a sessão esteja visível no SSR antes de navegar
+        try {
+          // Forçar atualização do cache do app router
+          router.refresh()
+          // Aguardar até a sessão aparecer
+          for (let i = 0; i < 5; i++) {
+            const r = await fetch('/api/auth/session', { cache: 'no-store' })
+            const s = r.ok ? await r.json() : null
+            if (s && s.user) break
+            await new Promise(res => setTimeout(res, 150))
+          }
+        } catch {}
+        router.replace(callbackUrl)
       } else {
-        toast.error(responseData.message || responseData.erro || "Credenciais inválidas")
+        toast.error(result?.message || "Credenciais inválidas")
       }
     } catch (error) {
       console.error("Erro no login:", error)

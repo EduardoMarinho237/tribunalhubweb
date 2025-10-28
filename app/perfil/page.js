@@ -66,7 +66,7 @@ export default function ProfilePage() {
     try {
       setIsLoadingImage(true)
       const token = localStorage.getItem('auth_token')
-      const response = await fetch(`http://localhost:8080/api/usuarios/${userId}/foto`, {
+      const response = await fetch(`http://localhost:8081/api/usuarios/${userId}/foto`, {
         method: 'GET',
         headers: {
           'Authorization': `Bearer ${token}`
@@ -74,7 +74,7 @@ export default function ProfilePage() {
       })
       if (response.ok) {
         const photoPath = await response.text()
-        const fullPhotoUrl = `http://localhost:8080${photoPath}`
+        const fullPhotoUrl = `http://localhost:8081${photoPath}`
         setPreviewImage(fullPhotoUrl)
       } else if (response.status === 404) {
         setPreviewImage(null)
@@ -110,7 +110,7 @@ export default function ProfilePage() {
       const token = localStorage.getItem('auth_token');
       
       // Atualizar dados básicos
-      const updateResponse = await fetch(`http://localhost:8080/api/usuarios/${user.userId}`, {
+      const updateResponse = await fetch(`http://localhost:8081/api/usuarios/${user.userId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -128,7 +128,7 @@ export default function ProfilePage() {
         const formData = new FormData()
         formData.append('foto', selectedFile)
         
-        const photoResponse = await fetch(`http://localhost:8080/api/usuarios/${user.userId}/foto`, {
+        const photoResponse = await fetch(`http://localhost:8081/api/usuarios/${user.userId}/foto`, {
           method: 'PUT',
           headers: {
             'Authorization': `Bearer ${token}`
@@ -183,7 +183,7 @@ export default function ProfilePage() {
     try {
       const token = localStorage.getItem('auth_token')
       
-      const response = await fetch(`http://localhost:8080/api/usuarios/${user.userId}/senha`, {
+      const response = await fetch(`http://localhost:8081/api/usuarios/${user.userId}/senha`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

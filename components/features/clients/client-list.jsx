@@ -73,7 +73,7 @@ export default function ClientList() {
       
       const token = localStorage.getItem('auth_token')
 
-      const response = await fetch(`http://localhost:8080/api/clientes`, {
+      const response = await fetch(`http://localhost:8081/api/clientes`, {
         method: 'GET',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -116,7 +116,7 @@ export default function ClientList() {
   const handleDelete = async (clientId) => {
     try {
       const token = localStorage.getItem('auth_token')
-      const response = await fetch(`http://localhost:8080/api/clientes/${clientId}`, {
+      const response = await fetch(`http://localhost:8081/api/clientes/${clientId}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -217,7 +217,7 @@ export default function ClientList() {
         throw new Error('Cliente não encontrado')
       }
 
-      const response = await fetch(`http://localhost:8080/api/clientes/${clientId}`, {
+      const response = await fetch(`http://localhost:8081/api/clientes/${clientId}`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${token}`,

@@ -25,7 +25,7 @@ export default function RegisterPage() {
   useEffect(() => {
     const fetchCargos = async () => {
       try {
-        const response = await fetch("http://localhost:8080/api/listar-cargos") // Ajuste o endpoint se necessário
+        const response = await fetch("http://localhost:8081/api/listar-cargos") // Ajuste o endpoint se necessário
         if (response.ok) {
           const data = await response.json()
           // Filtra para remover DESENVOLVEDOR e mapeia para o formato esperado
@@ -64,7 +64,7 @@ export default function RegisterPage() {
     }
 
     try {
-      const res = await fetch("http://localhost:8080/api/usuarios/registrar", {
+      const res = await fetch("http://localhost:8081/api/usuarios/registrar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

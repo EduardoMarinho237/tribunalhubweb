@@ -38,7 +38,7 @@ export default function EditClientPage() {
           return
         }
 
-        const response = await fetch(`http://localhost:8080/api/clientes/${clientId}`, {
+        const response = await fetch(`http://localhost:8081/api/clientes/${clientId}`, {
           method: 'GET',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -101,7 +101,7 @@ export default function EditClientPage() {
         // A API não suporta notes e status no momento
       }
 
-      const response = await fetch(`http://localhost:8080/api/clientes/${clientId}`, {
+      const response = await fetch(`http://localhost:8081/api/clientes/${clientId}`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${token}`,

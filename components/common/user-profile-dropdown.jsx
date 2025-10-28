@@ -35,17 +35,17 @@ export default function UserProfileDropdown() {
             if (parsedUser.fotoUrl && parsedUser.fotoUrl.startsWith('http')) {
               fotoUrl = parsedUser.fotoUrl
             } else if (parsedUser.fotoUrl && !parsedUser.fotoUrl.startsWith('http')) {
-              fotoUrl = `http://localhost:8080${parsedUser.fotoUrl}`
+              fotoUrl = `http://localhost:8081${parsedUser.fotoUrl}`
             } else {
               try {
-                const fotoResponse = await fetch(`http://localhost:8080/api/usuarios/${parsedUser.userId}/foto`, {
+                const fotoResponse = await fetch(`http://localhost:8081/api/usuarios/${parsedUser.userId}/foto`, {
                   headers: {
                     'Authorization': `Bearer ${authToken}`
                   }
                 })
                   if (fotoResponse.ok) {
                     const photoPath = await fotoResponse.text() // Lê o caminho como texto
-                    fotoUrl = `http://localhost:8080${photoPath}`
+                    fotoUrl = `http://localhost:8081${photoPath}`
                   }
               } catch (fotoError) {}
             }
